@@ -1,1 +1,931 @@
-# bloomer
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>BLOOMER | Floral Boutique</title>
+
+<meta name="description" content="BLOOMER — beautiful flowers for life's most meaningful moments.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* ========== GENERAL STYLES ========== */
+
+:root {
+  --cream: #F4F0EC;
+  --pink: #FFDAE9;
+  --dark: #39312F;
+  --muted: #817672;
+  --white: #FFFCFA;
+  --rose: #B77F91;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.6;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 88%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 18px;
+}
+
+/* ========== ANNOUNCEMENT BAR ========== */
+
+.announcement {
+  background: var(--pink);
+  padding: 10px;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* ========== NAVIGATION ========== */
+
+header {
+  background: var(--cream);
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+}
+
+.navbar {
+  min-height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  letter-spacing: 5px;
+}
+
+.logo span {
+  color: var(--rose);
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  transition: color .3s;
+}
+
+.nav-links a:hover {
+  color: var(--rose);
+}
+
+.nav-contact {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-bottom: 1px solid var(--dark);
+  padding-bottom: 5px;
+}
+
+/* ========== HERO SECTION ========== */
+
+.hero {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  min-height: 650px;
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 70px 10%;
+}
+
+.hero h1 {
+  font-size: clamp(50px, 6vw, 78px);
+  line-height: 1.08;
+  margin-bottom: 25px;
+}
+
+.hero h1 em {
+  color: var(--rose);
+  font-style: italic;
+}
+
+.hero-content p {
+  color: var(--muted);
+  max-width: 390px;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.hero-image {
+  min-height: 650px;
+  overflow: hidden;
+}
+
+.hero-image img {
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.button {
+  display: inline-block;
+  background: var(--pink);
+  color: var(--dark);
+  padding: 16px 27px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all .3s ease;
+  border: 1px solid var(--pink);
+}
+
+.button:hover {
+  background: var(--dark);
+  color: white;
+  border-color: var(--dark);
+  transform: translateY(-3px);
+}
+
+/* ========== ABOUT SECTION ========== */
+
+.about {
+  background: var(--white);
+  padding: 110px 0;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 85px;
+}
+
+.about-image {
+  height: 490px;
+  overflow: hidden;
+}
+
+.about-image img {
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.about-image:hover img {
+  transform: scale(1.04);
+}
+
+.about-text h2 {
+  font-size: 48px;
+  margin-bottom: 25px;
+}
+
+.about-text p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 15px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--dark);
+  padding-bottom: 6px;
+}
+
+/* ========== COLLECTION SECTION ========== */
+
+.collections {
+  padding: 110px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  font-size: 48px;
+}
+
+.section-heading p {
+  max-width: 420px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.collection-card {
+  display: block;
+}
+
+.collection-image {
+  height: 450px;
+  overflow: hidden;
+  background: var(--pink);
+}
+
+.collection-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s ease;
+}
+
+.collection-card:hover img {
+  transform: scale(1.05);
+}
+
+.collection-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.collection-info h3 {
+  font-size: 27px;
+}
+
+.collection-info span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+
+/* ========== BENEFITS SECTION ========== */
+
+.benefits {
+  background: var(--pink);
+  padding: 100px 0;
+  text-align: center;
+}
+
+.benefits h2 {
+  font-size: 48px;
+  margin-bottom: 18px;
+}
+
+.benefits-intro {
+  color: #79646C;
+  max-width: 500px;
+  margin: 0 auto 55px;
+  font-size: 14px;
+}
+
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+}
+
+.benefit {
+  padding: 25px;
+}
+
+.benefit-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  color: var(--rose);
+}
+
+.benefit h3 {
+  font-size: 25px;
+  margin: 15px 0;
+}
+
+.benefit p {
+  color: #79646C;
+  font-size: 13px;
+}
+
+/* ========== FEATURE SECTION ========== */
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--white);
+}
+
+.feature-image {
+  min-height: 450px;
+}
+
+.feature-image img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.feature-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 70px 12%;
+}
+
+.feature-content h2 {
+  font-size: 48px;
+  margin-bottom: 22px;
+}
+
+.feature-content p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+/* ========== CONTACT SECTION ========== */
+
+.contact {
+  padding: 110px 0;
+  background: var(--cream);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.contact h2 {
+  font-size: 50px;
+  margin-bottom: 20px;
+}
+
+.contact-description {
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 420px;
+}
+
+.contact-card {
+  background: var(--white);
+  padding: 45px;
+}
+
+.contact-card h3 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.contact-card p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.contact-detail {
+  margin-top: 25px;
+}
+
+.contact-detail small {
+  display: block;
+  color: var(--rose);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+}
+
+/* ========== FOOTER ========== */
+
+footer {
+  background: var(--dark);
+  color: var(--cream);
+  padding: 35px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  letter-spacing: 4px;
+}
+
+.footer-content p {
+  font-size: 11px;
+  color: #C9BCB6;
+}
+
+/* ========== RESPONSIVE DESIGN ========== */
+
+@media(max-width: 850px) {
+
+  .container {
+    width: 90%;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    padding: 20px 0;
+  }
+
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 9px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    padding: 70px 7%;
+  }
+
+  .hero-image {
+    min-height: 480px;
+    height: 65vw;
+  }
+
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-image {
+    height: 430px;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-image {
+    height: 420px;
+  }
+}
+
+@media(max-width: 550px) {
+
+  .logo {
+    font-size: 26px;
+  }
+
+  .nav-contact {
+    font-size: 9px;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  .hero-image {
+    min-height: 390px;
+  }
+
+  .about,
+  .collections,
+  .contact {
+    padding: 75px 0;
+  }
+
+  .about-text h2,
+  .section-heading h2,
+  .benefits h2,
+  .feature-content h2,
+  .contact h2 {
+    font-size: 38px;
+  }
+
+  .collection-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .collection-image {
+    height: 390px;
+  }
+
+  .benefit-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .feature-content {
+    padding: 55px 7%;
+  }
+
+  .contact-card {
+    padding: 30px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  A little beauty, thoughtfully arranged — BLOOMER
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container navbar">
+
+    <a href="#home" class="logo">
+      BLOOMER<span>.</span>
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Our Story</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#benefits">Our Approach</a></li>
+      </ul>
+    </nav>
+
+    <a href="#contact" class="nav-contact">
+      Contact ↗
+    </a>
+
+  </div>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="eyebrow">Flowers with feeling · BLOOMER</div>
+
+    <h1>
+      Make room for
+      <em>beautiful</em> things.
+    </h1>
+
+    <p>
+      Thoughtfully arranged flowers for everyday gestures,
+      meaningful celebrations and all the moments in between.
+    </p>
+
+    <a href="#collections" class="button">
+      Explore our flowers
+    </a>
+
+  </div>
+
+  <div class="hero-image">
+    <img
+      src="images/hero-bouquet.jpg"
+      alt="Beautiful pink flower bouquet">
+  </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+
+  <div class="container about-grid">
+
+    <div class="about-image">
+      <img
+        src="images/boutique.jpg"
+        alt="Inside our flower boutique">
+    </div>
+
+    <div class="about-text">
+
+      <div class="eyebrow">A little about us</div>
+
+      <h2>
+        Rooted in beauty.
+        Made with care.
+      </h2>
+
+      <p>
+        At BLOOMER, flowers are more than a finishing touch.
+        They are a way to celebrate, to connect and to make
+        ordinary days feel special.
+      </p>
+
+      <p>
+        We bring together beautiful blooms and thoughtful
+        details to create arrangements that feel personal,
+        natural and full of life.
+      </p>
+
+      <a href="#contact" class="text-link">
+        Come say hello ↗
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- COLLECTIONS SECTION -->
+<section class="collections" id="collections">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <div>
+        <div class="eyebrow">Find your flowers</div>
+        <h2>Our Collections</h2>
+      </div>
+
+      <p>
+        A considered selection of arrangements,
+        from soft everyday gestures to unforgettable bouquets.
+      </p>
+
+    </div>
+
+    <div class="collection-grid">
+
+      <!-- COLLECTION 1 -->
+      <a href="#contact" class="collection-card">
+
+        <div class="collection-image">
+          <img
+            src="images/rose-arrangement.jpg"
+            alt="Blush and cream rose arrangement">
+        </div>
+
+        <div class="collection-info">
+          <h3>Signature Blooms</h3>
+          <span>Discover ↗</span>
+        </div>
+
+      </a>
+
+      <!-- COLLECTION 2 -->
+      <a href="#contact" class="collection-card">
+
+        <div class="collection-image">
+          <img
+            src="images/hero-bouquet.jpg"
+            alt="Pink statement bouquet">
+        </div>
+
+        <div class="collection-info">
+          <h3>Statement Bouquets</h3>
+          <span>Discover ↗</span>
+        </div>
+
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- BENEFITS SECTION -->
+<section class="benefits" id="benefits">
+
+  <div class="container">
+
+    <div class="eyebrow">The BLOOMER touch</div>
+
+    <h2>Thoughtful in every detail.</h2>
+
+    <p class="benefits-intro">
+      Beautiful flowers deserve thoughtful care,
+      from the first stem to the final wrap.
+    </p>
+
+    <div class="benefit-grid">
+
+      <div class="benefit">
+        <div class="benefit-number">01</div>
+        <h3>Fresh by nature</h3>
+        <p>
+          We celebrate the natural character,
+          color and beauty of every bloom.
+        </p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-number">02</div>
+        <h3>Made with care</h3>
+        <p>
+          Every arrangement is considered,
+          balanced and finished with attention.
+        </p>
+      </div>
+
+      <div class="benefit">
+        <div class="benefit-number">03</div>
+        <h3>Personal details</h3>
+        <p>
+          Flowers chosen to help your gesture
+          feel thoughtful and truly yours.
+        </p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FEATURE SECTION -->
+<section class="feature">
+
+  <div class="feature-image">
+    <img
+      src="images/rose-arrangement.jpg"
+      alt="Beautiful basket of blush roses">
+  </div>
+
+  <div class="feature-content">
+
+    <div class="eyebrow">For the moments that matter</div>
+
+    <h2>
+      Let flowers say it beautifully.
+    </h2>
+
+    <p>
+      Birthdays, thank-yous, celebrations or simply because.
+      Find an arrangement that says what words sometimes cannot.
+    </p>
+
+    <a href="#contact" class="button">
+      Enquire about an order
+    </a>
+
+  </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+
+  <div class="container contact-grid">
+
+    <div>
+
+      <div class="eyebrow">We would love to hear from you</div>
+
+      <h2>
+        Let's make something beautiful.
+      </h2>
+
+      <p class="contact-description">
+        Have a question or a special bouquet in mind?
+        Get in touch and tell us what you are celebrating.
+      </p>
+
+      <div class="contact-detail">
+        <small>Email</small>
+        <a href="mailto:hello@bloomer.com">
+          hello@bloomer.com
+        </a>
+      </div>
+
+      <div class="contact-detail">
+        <small>Instagram</small>
+        <a href="https://www.instagram.com/" target="_blank">
+          Follow our flowers ↗
+        </a>
+      </div>
+
+    </div>
+
+    <div class="contact-card">
+
+      <div class="eyebrow">A personal touch</div>
+
+      <h3>Have a flower idea?</h3>
+
+      <p>
+        Tell us about the occasion, the colors you love
+        and the feeling you want to share.
+      </p>
+
+      <a
+        href="mailto:hello@bloomer.com?subject=BLOOMER%20flower%20enquiry"
+        class="button">
+        Write to BLOOMER
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+
+  <div class="container footer-content">
+
+    <a href="#home" class="footer-logo">
+      BLOOMER.
+    </a>
+
+    <p>
+      Flowers for every feeling. © 2026 BLOOMER.
+    </p>
+
+    <a href="#home">
+      Back to top ↑
+    </a>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
